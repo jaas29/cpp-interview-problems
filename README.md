@@ -21,7 +21,7 @@ preset is Apple clang with UBSan only.
 
 **Why does copying have to be deleted?**
 
-_TODO_
+A UniquePtr should exclusively own an object and deletes it in its destructor. So if you are able to copy a UniquePtr, then both objects would hold the same memory address. Both will then attempt to destroy the same memory when they are destroyed, leading to a double free and undefined behavior. By removing the copy constructor and copy assignment, code that copies a UniquePtr will no longer compile, so the error cannot occur.
 
 ## 2. What's wrong with this class?
 
