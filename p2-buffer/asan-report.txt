@@ -1,0 +1,25 @@
+=================================================================
+==75014==ERROR: AddressSanitizer: attempting double-free on 0x6020000000f0 in thread T0:
+    #0 0x000104b715b4 in _ZdaPv+0x6c (libclang_rt.asan_osx_dynamic.dylib:arm64+0x655b4)
+    #1 0x0001044ed77c in Buffer::~Buffer() broken.cpp:12
+    #2 0x0001044ed5ac in Buffer::~Buffer() broken.cpp:12
+    #3 0x0001044ed448 in main broken.cpp:19
+    #4 0x000181fc04e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+
+0x6020000000f0 is located 0 bytes inside of 10-byte region [0x6020000000f0,0x6020000000fa)
+freed by thread T0 here:
+    #0 0x000104b715b4 in _ZdaPv+0x6c (libclang_rt.asan_osx_dynamic.dylib:arm64+0x655b4)
+    #1 0x0001044ed77c in Buffer::~Buffer() broken.cpp:12
+    #2 0x0001044ed5ac in Buffer::~Buffer() broken.cpp:12
+    #3 0x0001044ed42c in main broken.cpp:19
+    #4 0x000181fc04e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+
+previously allocated by thread T0 here:
+    #0 0x000104b711f8 in _Znam+0x6c (libclang_rt.asan_osx_dynamic.dylib:arm64+0x651f8)
+    #1 0x0001044ed630 in Buffer::Buffer(unsigned long) broken.cpp:11
+    #2 0x0001044ed548 in Buffer::Buffer(unsigned long) broken.cpp:11
+    #3 0x0001044ed408 in main broken.cpp:17
+    #4 0x000181fc04e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+
+SUMMARY: AddressSanitizer: double-free broken.cpp:12 in Buffer::~Buffer()
+==75014==ABORTING

@@ -15,7 +15,13 @@ target_compile_options(common INTERFACE -Wall -Wextra -Wpedantic -Werror)
 add_executable(unique_ptr_tests p1-unique-ptr/tests.cpp)
 target_link_libraries(unique_ptr_tests PRIVATE common)
 
-# Problem 2: Buffer
+# Problem 2: Buffer. The broken version is kept on purpose: running it under
+# the asan preset is how the report in p2-buffer/asan-report.txt is produced.
+add_executable(buffer_broken p2-buffer/broken.cpp)
+target_link_libraries(buffer_broken PRIVATE common)
+# size_ is never read in the given class; keep the code verbatim, silence only that.
+# (A source-file property, because it must land after the -Wall from common.)
+set_source_files_properties(p2-buffer/broken.cpp PROPERTIES COMPILE_OPTIONS -Wno-unused-private-field)
 add_executable(buffer_fixed p2-buffer/fixed.cpp)
 target_link_libraries(buffer_fixed PRIVATE common)
 

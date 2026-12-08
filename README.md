@@ -28,7 +28,7 @@ A UniquePtr should exclusively own an object and deletes it in its destructor. S
 **What did ASan report, and why does the rule-of-zero version not need any
 special member functions?**
 
-_TODO_
+ASan reported an attempting double free on line 12, which is this line: ~Buffer() { delete[] data\_; }. The compiler generated a copy constructor for Buffer b = a; and it copied the memory address of a, so both objects were pointing to the same array, and when both destructors ran, the array was freed twice. With the rule of zero, what I did is to replace the raw pointer with a `std::vector<char>`. When a Buffer is copied, the compiler generates a copy constructor that copies the vector, which gives b its own array. Now when a Buffer is destroyed, std::vector frees the memory. So I don't need to write a copy constructor, copy assignment, or destructor, which is what Core Guidelines C.20 says: if you can avoid defining them, do.
 
 ## 3. LRU cache
 
