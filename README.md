@@ -35,4 +35,4 @@ ASan reported an attempting double free on line 12, which is this line: ~Buffer(
 **Why is it safe for the map to hold `std::list` iterators, when the same
 thing would break with a vector?**
 
-_TODO_
+It is safe for the map to contain std::list iterators because each node remains in the same location in memory, and splice just rewires the nodes' internal pointers without moving the actual data, so the iterators in the map stay valid. What happens in a vector is that moving an element to the front causes the remaining elements to move to the right. This would cause each iterator to have the incorrect position for the value it was previously holding, and when a vector grows it reallocates all of its elements, so each iterator would be pointing to memory that has already been released.
